@@ -1,0 +1,956 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="CS-499 Computer Science Capstone ePortfolio featuring the Quantum Information Hub Android application.">
+  <title>Computer Science ePortfolio | Quantum Information Hub</title>
+
+  <style>
+    :root {
+      --bg: #090e19;
+      --surface: #111a2a;
+      --surface-alt: #17243a;
+      --border: #293a52;
+      --text: #edf2fa;
+      --muted: #a8b6ca;
+      --accent: #8ab6ff;
+      --accent-soft: #172e50;
+      --max-width: 1120px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+      line-height: 1.75;
+    }
+
+    a { color: var(--accent); }
+
+    a:hover { text-decoration: underline; }
+
+    a:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 4px;
+    }
+
+    .container {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .site-nav {
+      background: rgba(9, 14, 25, 0.96);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .nav-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      padding-top: 16px;
+      padding-bottom: 16px;
+    }
+
+    .brand {
+      font-size: 0.95rem;
+      font-weight: 750;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.87rem;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent);
+    }
+
+    .hero {
+      padding: 100px 0 80px;
+      background: radial-gradient(
+        ellipse at top right,
+        #192b4c 0%,
+        #0d1728 45%,
+        #090e19 90%
+      );
+      border-bottom: 1px solid var(--border);
+    }
+
+    .eyebrow {
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      font-weight: 700;
+      font-size: 0.75rem;
+    }
+
+    h1 {
+      font-size: clamp(2.4rem, 6vw, 4.7rem);
+      line-height: 1.13;
+      letter-spacing: -0.04em;
+      margin: 18px 0 22px;
+      max-width: 850px;
+    }
+
+    .hero p {
+      font-size: 1.12rem;
+      color: var(--muted);
+      max-width: 740px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 32px;
+    }
+
+    .button {
+      display: inline-block;
+      padding: 11px 19px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 650;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+    }
+
+    .button.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #071322;
+    }
+
+    .button:hover {
+      text-decoration: none;
+      filter: brightness(1.12);
+    }
+
+    main { padding: 54px 0 80px; }
+
+    section {
+      padding-top: 28px;
+      margin-bottom: 60px;
+      scroll-margin-top: 100px;
+    }
+
+    .section-heading {
+      margin-bottom: 26px;
+    }
+
+    h2 {
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      letter-spacing: -0.025em;
+      margin: 0 0 12px;
+    }
+
+    h3 {
+      font-size: 1.2rem;
+      margin: 0 0 14px;
+    }
+
+    .section-subtitle {
+      color: var(--muted);
+      margin: 0;
+      max-width: 740px;
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 32px;
+    }
+
+    .panel p {
+      color: var(--muted);
+      margin: 0 0 20px;
+    }
+
+    .panel p:last-child { margin-bottom: 0; }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .card .number {
+      color: var(--accent);
+      font-size: 0.8rem;
+      font-weight: 750;
+      letter-spacing: 0.08em;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.94rem;
+      flex: 1;
+      margin: 0;
+    }
+
+    .card h3 { margin: 0; }
+
+    .card-links {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      margin-top: 8px;
+    }
+
+    .file-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .file-item {
+      padding: 18px 20px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+
+    .file-item strong {
+      display: block;
+      margin-bottom: 5px;
+    }
+
+    .file-item p {
+      color: var(--muted);
+      font-size: 0.88rem;
+      margin: 0 0 8px;
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 4px 9px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.75rem;
+      border-radius: 5px;
+      font-weight: 650;
+      margin-bottom: 14px;
+    }
+
+    .notice {
+      border-left: 3px solid var(--accent);
+      background: var(--surface-alt);
+      padding: 14px 20px;
+      border-radius: 0 8px 8px 0;
+      color: var(--muted);
+      margin-top: 22px;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 32px 0;
+      color: var(--muted);
+      text-align: center;
+      font-size: 0.85rem;
+    }
+
+    @media (max-width: 800px) {
+      .cards { grid-template-columns: 1fr; }
+      .file-list { grid-template-columns: 1fr; }
+
+      .nav-inner {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .hero { padding: 65px 0; }
+    }
+
+    @media (max-width: 480px) {
+      .container { padding: 0 17px; }
+      .panel, .card { padding: 20px; }
+      .nav-links { gap: 12px; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Navigation -->
+  <nav class="site-nav" aria-label="Main navigation">
+    <div class="container nav-inner">
+      <a class="brand" href="#home">CS-499 ePortfolio</a>
+
+      <div class="nav-links">
+        <a href="#about">About</a>
+        <a href="#self-assessment">Self-Assessment</a>
+        <a href="#code-review">Code Review</a>
+        <a href="#enhancements">Enhancements</a>
+        <a href="#artifacts">Project Files</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Introduction -->
+  <header class="hero" id="home">
+    <div class="container">
+      <div class="eyebrow">
+        Computer Science Capstone | CS-499
+      </div>
+
+      <h1>Quantum Information Hub</h1>
+
+      <p>
+        From Quantum Research Planner to Quantum Information Hub.
+        A computer science capstone project demonstrating
+        software design and engineering, algorithms and data
+        structures, and relational database development.
+      </p>
+
+      <div class="hero-actions">
+        <a class="button primary" href="#self-assessment">
+          Professional Self-Assessment
+        </a>
+
+        <a class="button" href="#enhancements">
+          Explore Enhancements
+        </a>
+
+        <a class="button" data-repo-root href="#">
+          View GitHub Repository
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- Project Background -->
+    <section id="about">
+      <div class="section-heading">
+        <div class="eyebrow">Project Background</div>
+        <h2>About the Project</h2>
+      </div>
+
+      <div class="panel">
+        <p>
+          Quantum Information Hub originally began as an Android
+          application called Quantum Research Planner. I developed
+          the original application using Java, XML, and SQLite
+          during my mobile application development coursework.
+          Its main purpose was to help users organize research
+          events, meetings, and important deadlines.
+        </p>
+
+        <p>
+          For my computer science capstone, I decided to expand
+          the original application into something that connected
+          more closely with my interest in quantum computing.
+          Rather than creating three separate projects, I used
+          the same application to demonstrate how different
+          areas of computer science can contribute to improving
+          an existing system.
+        </p>
+
+        <p>
+          The final Quantum Information Hub includes an updated
+          Android interface, a Knowledge Library, graph-based
+          learning pathways, research publications, saved
+          resources, notes, and improved database management.
+        </p>
+      </div>
+    </section>
+
+    <!-- Professional Self-Assessment -->
+    <section id="self-assessment">
+      <div class="section-heading">
+        <div class="eyebrow">Professional Introduction</div>
+        <h2>Professional Self-Assessment</h2>
+        <p class="section-subtitle">
+          A reflection on my computer science education,
+          technical development, and professional goals.
+        </p>
+      </div>
+
+      <div class="panel">
+        <p>
+          Throughout my Computer Science program, I have learned
+          a lot about programming, software development, and how
+          different areas of computer science work together.
+          When I first started, I was mainly focused on
+          understanding programming languages and figuring out
+          how to complete my assignments. As I continued through
+          the program, I started becoming more interested in how
+          applications are designed, how information is managed,
+          and how developers decide which approaches work best
+          for different problems. I have also developed a
+          stronger interest in cybersecurity, computer hardware,
+          and quantum computing. Completing my capstone and
+          putting together this ePortfolio has given me a chance
+          to look back at what I have learned and see how much
+          my approach to programming has changed. I think one of
+          my biggest strengths is being willing to explore things
+          I don't completely understand yet and work through
+          problems until I have a better understanding of them.
+        </p>
+
+        <p>
+          Outside of my coursework, I have spent time exploring
+          different software projects, including automated trading
+          applications that involve financial market data, APIs,
+          and data processing. Working with these types of systems
+          has helped me understand how important it is for
+          different parts of an application to communicate
+          correctly. Something as simple as incorrect data or
+          a problem with one function can affect the entire
+          system. I have also become interested in learning
+          more about computer architecture and quantum hardware
+          engineering, especially how hardware and software
+          interact. These interests have helped shape my
+          professional goals because I don't necessarily want
+          to limit myself to one area of computer science.
+          I would like to gain more experience in software
+          development and information technology while continuing
+          to explore more specialized fields as my knowledge
+          improves.
+        </p>
+
+        <p>
+          Another important part of my experience has been
+          learning how to communicate technical information
+          and work with other people. I generally prefer working
+          independently, but I understand that collaboration is
+          an important part of software development. Throughout
+          the program, participating in discussions, reviewing
+          different approaches, and considering feedback helped
+          me see that there can be more than one reasonable
+          solution to a problem. I also learned why code reviews
+          are useful, especially when it comes to identifying
+          mistakes early and improving how code is organized.
+          I think communicating with stakeholders requires a
+          similar approach because not everyone involved in a
+          project will have the same technical knowledge. Being
+          able to explain what an application does, why certain
+          decisions were made, and what problems still need
+          attention is something I have become more comfortable
+          with throughout my coursework.
+        </p>
+
+        <p>
+          I have also improved my understanding of algorithms,
+          data structures, software engineering, and database
+          development. Earlier in the program, I understood
+          these subjects individually, but I didn't always
+          recognize how closely connected they were when
+          developing larger applications. Working with Java
+          and object-oriented programming helped me become
+          more comfortable organizing code into different
+          classes and separating responsibilities. I also
+          gained more experience with relational databases
+          and how information can be stored, retrieved, and
+          connected through different tables. Algorithms and
+          data structures became more interesting to me once
+          I started understanding how they could be used to
+          solve problems within an actual application rather
+          than just completing smaller programming exercises.
+          One of the more challenging things for me has been
+          troubleshooting problems that aren't immediately
+          obvious. Sometimes an application can compile
+          successfully while still having issues with how
+          different components interact. Working through those
+          situations has helped me understand why testing and
+          reviewing code are important parts of development.
+        </p>
+
+        <p>
+          Security is an area where I have developed a better
+          understanding, although I still have more that I want
+          to learn. Before studying computer science, I mainly
+          associated cybersecurity with protecting systems from
+          hackers and other outside threats. I now understand
+          that security also involves how software is designed
+          and how information is handled. Things like input
+          validation, authentication, database permissions, and
+          preventing unauthorized access can make a difference
+          in how secure an application is. I have also learned
+          that developers need to consider potential problems
+          before they happen instead of waiting until something
+          goes wrong. While I wouldn't consider security my
+          strongest area yet, I think the program has helped
+          me develop a better mindset when it comes to
+          recognizing vulnerabilities and understanding why
+          protecting user information matters.
+        </p>
+
+        <p>
+          For my ePortfolio, I decided to use an application
+          that I originally developed during my mobile application
+          development course called Quantum Research Planner.
+          The application was created using Java, XML, and
+          SQLite, and its original purpose was to help users
+          organize research events, meetings, and important
+          deadlines. I decided to expand the application into
+          the Quantum Information Hub because I wanted to
+          develop something that connected more closely with
+          my interest in quantum computing. I also thought it
+          would be a good opportunity to demonstrate different
+          skills I had learned throughout the program without
+          having to create three completely separate projects.
+          Each enhancement focused on a different part of the
+          application, which allowed me to build on my previous
+          work and see how the project changed as I introduced
+          new functionality.
+        </p>
+
+        <p>
+          The first enhancement focused on software design and
+          engineering. I worked on improving the interface,
+          navigation, and overall organization of the application
+          while expanding it beyond its original research
+          scheduling features. For the second enhancement, I
+          focused on algorithms and data structures by implementing
+          a graph-based learning system. The system organizes
+          quantum computing topics based on their prerequisites
+          and generates learning pathways depending on what the
+          user wants to study. This gave me more experience with
+          graph traversal, shortest-path searching, and
+          topological sorting. The third enhancement focused
+          on databases, where I expanded the original SQLite
+          structure using Room and added support for research
+          publications, saved resources, and notes. I also
+          worked with relationships between different tables
+          and database migration to preserve existing information.
+          Although all three enhancements were part of the same
+          application, I think each one demonstrates a different
+          area of computer science and how those areas can
+          work together.
+        </p>
+
+        <p>
+          Looking back at the project, I think one of the biggest
+          challenges was making sure the improvements I made
+          didn't interfere with functionality that was already
+          working. I encountered problems involving navigation,
+          database migration, and getting different parts of
+          the application to work together correctly. Some of
+          these issues took more effort to identify than I
+          originally expected, especially when the code would
+          build successfully but something still wasn't
+          functioning correctly in the application. I had to
+          spend more time testing, reviewing how different
+          classes interacted, and making changes without
+          creating additional problems. I think that experience
+          was just as valuable as implementing the new features
+          because it helped me become more comfortable dealing
+          with the kinds of issues that can happen during
+          software development.
+        </p>
+
+        <p>
+          Overall, I feel like completing this program has
+          improved both my technical knowledge and my confidence
+          in working with unfamiliar problems. I still have a
+          lot that I want to learn, particularly in cybersecurity,
+          computer architecture, and quantum engineering, but
+          I think I have developed a foundation that will help
+          me continue learning those subjects. My immediate
+          goal is to gain more professional experience in the
+          computer science field, whether that involves software
+          development, information technology, or another
+          technical position that allows me to improve my skills.
+          I also want to continue working on personal projects
+          because I enjoy being able to apply what I learn
+          outside of a classroom environment. I think this
+          ePortfolio does a good job of showing my progress
+          throughout the program, especially how I was able
+          to take the original Quantum Research Planner and
+          expand it into the Quantum Information Hub through
+          software engineering, algorithms, and database
+          development.
+        </p>
+
+        <a class="button"
+           data-repo-file="Professional_Self_Assessment.docx"
+           href="#">
+          View Self-Assessment Word Document
+        </a>
+      </div>
+    </section>
+
+    <!-- Code Review -->
+    <section id="code-review">
+      <div class="section-heading">
+        <div class="eyebrow">Technical Evaluation</div>
+        <h2>Code Review</h2>
+      </div>
+
+      <div class="panel">
+        <span class="tag">Original Application Review</span>
+
+        <p>
+          The code review examines the original Quantum Research
+          Planner application and identifies areas that could
+          be improved through software engineering, algorithmic
+          design, and database development.
+        </p>
+
+        <p>
+          The review focuses on the original Android application
+          structure, Java Activities, XML layouts, SQLite database
+          management, and the technical decisions involved in
+          expanding the project into Quantum Information Hub.
+        </p>
+
+        <p>
+          The code review presentation and recording will be
+          linked here when available.
+        </p>
+
+        <a class="button"
+           data-repo-dir="Original App"
+           href="#">
+          View Original Application Source
+        </a>
+
+        <a class="button"
+           data-repo-dir="code-review"
+           href="#">
+          View Code Review Materials
+        </a>
+      </div>
+    </section>
+
+    <!-- Enhancement Overview -->
+    <section id="enhancements">
+      <div class="section-heading">
+        <div class="eyebrow">Technical Artifacts</div>
+        <h2>Three Capstone Enhancements</h2>
+        <p class="section-subtitle">
+          Each enhancement focuses on a different computer
+          science category while building on the same
+          original Android application.
+        </p>
+      </div>
+
+      <div class="cards">
+
+        <article class="card">
+          <div class="number">ENHANCEMENT 01</div>
+          <h3>Software Design and Engineering</h3>
+
+          <p>
+            Redesigned the original application interface,
+            improved navigation, and expanded the project
+            into a more complete Quantum Information Hub.
+            This enhancement focused on application
+            structure, user experience, and organizing
+            the interface around additional features.
+          </p>
+
+          <div class="card-links">
+            <a data-repo-dir="Enhancement One" href="#">
+              View Enhancement One Code
+            </a>
+
+            <a data-repo-file="narratives/Enhancement-1-Software-Engineering.docx"
+               href="#">
+              Read Enhancement One Narrative
+            </a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="number">ENHANCEMENT 02</div>
+          <h3>Algorithms and Data Structures</h3>
+
+          <p>
+            Implemented a directed graph of quantum
+            computing topics and their prerequisites.
+            The system uses graph traversal,
+            shortest-path searching, and topological
+            sorting to generate organized learning
+            pathways based on a selected topic.
+          </p>
+
+          <div class="card-links">
+            <a data-repo-dir="Enhancement Two" href="#">
+              View Enhancement Two Code
+            </a>
+
+            <a data-repo-file="narratives/Enhancement-2-Algorithms.docx"
+               href="#">
+              Read Enhancement Two Narrative
+            </a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="number">ENHANCEMENT 03</div>
+          <h3>Databases</h3>
+
+          <p>
+            Expanded the application's original SQLite
+            database using Android Room. Added relational
+            support for quantum topics, publications,
+            saved resources, and research notes.
+            This enhancement also involved database
+            migration and improvements to event management.
+          </p>
+
+          <div class="card-links">
+            <a data-repo-dir="Enhancement Three" href="#">
+              View Enhancement Three Code
+            </a>
+
+            <a data-repo-file="narratives/Enhancement-3-Databases.docx"
+               href="#">
+              Read Enhancement Three Narrative
+            </a>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- Technical Overview -->
+    <section id="technical-overview">
+      <div class="section-heading">
+        <div class="eyebrow">Technologies and Skills</div>
+        <h2>Technical Overview</h2>
+      </div>
+
+      <div class="cards">
+        <article class="card">
+          <h3>Android Development</h3>
+          <p>
+            Java, XML layouts, Android Activities,
+            interface design, navigation, event
+            handling, and application testing.
+          </p>
+        </article>
+
+        <article class="card">
+          <h3>Algorithms</h3>
+          <p>
+            Directed graphs, adjacency lists,
+            prerequisite relationships, breadth-first
+            search, shortest paths, topological sorting,
+            and unit testing.
+          </p>
+        </article>
+
+        <article class="card">
+          <h3>Database Development</h3>
+          <p>
+            SQLite, Android Room, entity classes,
+            data access objects, relational tables,
+            foreign keys, database migration, and
+            data persistence.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Files and Documents -->
+    <section id="artifacts">
+      <div class="section-heading">
+        <div class="eyebrow">Repository and Downloads</div>
+        <h2>Project Files and Documentation</h2>
+        <p class="section-subtitle">
+          Access the original application, enhanced
+          projects, supporting narratives, and
+          other capstone materials.
+        </p>
+      </div>
+
+      <div class="file-list">
+
+        <div class="file-item">
+          <strong>Original Quantum Research Planner</strong>
+          <p>Original Android application source code.</p>
+          <a data-repo-dir="Original App" href="#">
+            View Source Files
+          </a>
+        </div>
+
+        <div class="file-item">
+          <strong>Software Engineering Enhancement</strong>
+          <p>Interface redesign and application improvements.</p>
+          <a data-repo-dir="Enhancement One" href="#">
+            View Artifact
+          </a>
+        </div>
+
+        <div class="file-item">
+          <strong>Algorithms Enhancement</strong>
+          <p>Graph implementation and learning pathways.</p>
+          <a data-repo-dir="Enhancement Two" href="#">
+            View Artifact
+          </a>
+        </div>
+
+        <div class="file-item">
+          <strong>Database Enhancement</strong>
+          <p>Room database and relational data management.</p>
+          <a data-repo-dir="Enhancement Three" href="#">
+            View Artifact
+          </a>
+        </div>
+
+        <div class="file-item">
+          <strong>Enhancement Narratives</strong>
+          <p>Three Word documents describing the enhancements.</p>
+          <a data-repo-dir="narratives" href="#">
+            View Narratives
+          </a>
+        </div>
+
+        <div class="file-item">
+          <strong>Professional Self-Assessment</strong>
+          <p>Reflection on skills, coursework, and career goals.</p>
+          <a data-repo-file="Professional_Self_Assessment.docx"
+             href="#">
+            View Document
+          </a>
+        </div>
+
+        <div class="file-item">
+          <strong>Code Review Materials</strong>
+          <p>Technical review of the original application.</p>
+          <a data-repo-dir="code-review" href="#">
+            View Code Review
+          </a>
+        </div>
+
+        <div class="file-item">
+          <strong>GitHub Repository</strong>
+          <p>Complete capstone source and documentation.</p>
+          <a data-repo-root href="#">
+            Open Repository
+          </a>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Conclusion -->
+    <section id="conclusion">
+      <div class="section-heading">
+        <div class="eyebrow">Final Reflection</div>
+        <h2>Looking Forward</h2>
+      </div>
+
+      <div class="panel">
+        <p>
+          Completing Quantum Information Hub has helped me
+          understand how different areas of computer science
+          connect within a larger application. What started
+          as a basic research planner became an opportunity
+          to work with software design, graph algorithms,
+          relational databases, and testing.
+        </p>
+
+        <p>
+          I plan to continue building on the skills I
+          developed throughout the program while exploring
+          software development, cybersecurity, computer
+          hardware, and quantum engineering.
+        </p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="container">
+      Computer Science Capstone ePortfolio | CS-499
+      <p>
+        Quantum Research Planner
+        &rarr;
+        Quantum Information Hub
+      </p>
+    </div>
+  </footer>
+
+  <!-- GitHub repository link configuration -->
+  <script>
+    (function () {
+      const host = window.location.hostname;
+      const owner = host.endsWith(".github.io")
+        ? host.slice(0, -".github.io".length)
+        : "";
+
+      const segments = window.location.pathname
+        .split("/")
+        .filter(Boolean);
+
+      const repository = segments.length
+        ? segments[0]
+        : "CS499-ePortfolio";
+
+      if (!owner) return;
+
+      const root =
+        "https://github.com/" +
+        encodeURIComponent(owner) + "/" +
+        encodeURIComponent(repository);
+
+      function encodePath(path) {
+        return path.split("/")
+          .map(encodeURIComponent)
+          .join("/");
+      }
+
+      document.querySelectorAll("[data-repo-root]")
+        .forEach(function (link) {
+          link.href = root;
+        });
+
+      document.querySelectorAll("[data-repo-dir]")
+        .forEach(function (link) {
+          const path = link.getAttribute("data-repo-dir");
+          link.href =
+            root + "/tree/main/" + encodePath(path);
+        });
+
+      document.querySelectorAll("[data-repo-file]")
+        .forEach(function (link) {
+          const path = link.getAttribute("data-repo-file");
+          link.href =
+            root + "/blob/main/" + encodePath(path);
+        });
+    })();
+  </script>
+
+</body>
+</html>
