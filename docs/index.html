@@ -1,6 +1,468 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="CS-499 ePortfolio: Quantum Research Planner enhanced into Quantum Information Hub through software design, graph algorithms, and Room databases."><meta name="theme-color" content="#0b101b"><title>CS-499 Computer Science ePortfolio | Quantum Information Hub</title><link rel="stylesheet" href="assets/site.css"></head><body><a class="skip" href="#main">Skip to content</a><div class="topbar"><div class="wrap nav"><a class="brand" href="index.html"><span class="mark">Q</span><span>QUANTUM INFORMATION HUB<br><span style="color:#b1bdcf;font:11px 'PT Mono'">CS-499 PORTFOLIO</span></span></a><nav class="navlinks" aria-label="Primary navigation"><a class="active" href="index.html">Overview</a><a class="" href="enhancement-1.html">Enhancement I</a><a class="" href="enhancement-2.html">Enhancement II</a><a class="" href="enhancement-3.html">Enhancement III</a><a class="" href="index.html#code-review">Code Review</a><a class="" href="index.html#project-files">Project Files</a><a class="last" href="https://github.com/makaveii/CS499-ePortfolio">GitHub ↗</a></nav></div></div><main id="main"><header class="hero"><div class="wrap hero-grid"><div><div class="eyebrow">CS-499 / Computer Science Capstone / 2026</div><h1>From <em>Quantum Research Planner</em> to Quantum Information Hub.</h1><p class="intro">I took an Android project from an earlier course and improved it across software engineering, algorithms, and databases. This site shows the original work, what I changed, and what I learned from the process.</p><div class="chiprow"><span class="chip">JAVA + XML</span><span class="chip">8 QUANTUM TOPICS</span><span class="chip">9 PREREQUISITE LINKS</span><span class="chip">SQLITE → ROOM</span></div><div class="buttons"><a class="btn primary" href="#self-assessment">Read Self-Assessment →</a><a class="btn" href="#enhancements">Explore Enhancements</a></div></div><div class="phone-stage"><div class="phone"><img src="assets/app-dashboard.png" alt="Quantum Information Hub Android dashboard with dark interface and Knowledge Library navigation"></div></div></div></header>
-<section class="section wrap" id="overview"><div class="section-header"><div><div class="eyebrow">Project / Evolution</div><h2>One app, three areas of improvement</h2></div><div class="section-note">Original: Quantum Research Planner. Final: Quantum Information Hub.</div></div><div class="overview-grid"><div class="panel"><span class="tag">ORIGINAL APPLICATION</span><h3>Quantum Research Planner</h3><p>A Java, XML, and SQLite Android application used to organize research events, meetings, and deadlines.</p></div><div class="panel"><span class="tag">FINAL APPLICATION</span><h3>Quantum Information Hub</h3><p>An expanded Android application with a Knowledge Library, learning pathways, publications, saved resources, and notes.</p></div></div></section>
-<section class="section wrap" id="self-assessment"><div class="section-header"><div><div class="eyebrow">Professional Introduction</div><h2>Professional Self-Assessment</h2></div><p class="section-note">My reflection on the program, technical strengths, challenges, and professional goals.</p></div><div class="assessment"><aside><div class="eyebrow">01 / Reflection</div><p>The introduction to my portfolio is written in my own style and connects coursework with my interests in computing, hardware, and quantum engineering.</p><a href="https://github.com/makaveii/CS499-ePortfolio/blob/main/Professional_Self_Assessment.docx" class="btn">Word document ↗</a><p class="section-tiny">Document link works after the Word file is uploaded to the repository.</p></aside><article><p>Throughout my Computer Science program, I have learned a lot about programming, software development, and how different areas of computer science work together. When I first started, I was mainly focused on understanding programming languages and figuring out how to complete my assignments. As I continued through the program, I started becoming more interested in how applications are designed, how information is managed, and how developers decide which approaches work best for different problems. I have also developed a stronger interest in cybersecurity, computer hardware, and quantum computing. Completing my capstone and putting together this ePortfolio has given me a chance to look back at what I have learned and see how much my approach to programming has changed. I think one of my biggest strengths is being willing to explore things I don&#x27;t completely understand yet and work through problems until I have a better understanding of them.</p><p>Outside of my coursework, I have spent time exploring different software projects, including automated trading applications that involve financial market data, APIs, and data processing. Working with these types of systems has helped me understand how important it is for different parts of an application to communicate correctly. Something as simple as incorrect data or a problem with one function can affect the entire system. I have also become interested in learning more about computer architecture and quantum hardware engineering, especially how hardware and software interact. These interests have helped shape my professional goals because I don&#x27;t necessarily want to limit myself to one area of computer science. I would like to gain more experience in software development and information technology while continuing to explore more specialized fields as my knowledge improves.</p><p>Another important part of my experience has been learning how to communicate technical information and work with other people. I generally prefer working independently, but I understand that collaboration is an important part of software development. Throughout the program, participating in discussions, reviewing different approaches, and considering feedback helped me see that there can be more than one reasonable solution to a problem. I also learned why code reviews are useful, especially when it comes to identifying mistakes early and improving how code is organized. I think communicating with stakeholders requires a similar approach because not everyone involved in a project will have the same technical knowledge. Being able to explain what an application does, why certain decisions were made, and what problems still need attention is something I have become more comfortable with throughout my coursework.</p><p>I have also improved my understanding of algorithms, data structures, software engineering, and database development. Earlier in the program, I understood these subjects individually, but I didn&#x27;t always recognize how closely connected they were when developing larger applications. Working with Java and object-oriented programming helped me become more comfortable organizing code into different classes and separating responsibilities. I also gained more experience with relational databases and how information can be stored, retrieved, and connected through different tables. Algorithms and data structures became more interesting to me once I started understanding how they could be used to solve problems within an actual application rather than just completing smaller programming exercises. One of the more challenging things for me has been troubleshooting problems that aren&#x27;t immediately obvious. Sometimes an application can compile successfully while still having issues with how different components interact. Working through those situations has helped me understand why testing and reviewing code are important parts of development.</p><p>Security is an area where I have developed a better understanding, although I still have more that I want to learn. Before studying computer science, I mainly associated cybersecurity with protecting systems from hackers and other outside threats. I now understand that security also involves how software is designed and how information is handled. Things like input validation, authentication, database permissions, and preventing unauthorized access can make a difference in how secure an application is. I have also learned that developers need to consider potential problems before they happen instead of waiting until something goes wrong. While I wouldn&#x27;t consider security my strongest area yet, I think the program has helped me develop a better mindset when it comes to recognizing vulnerabilities and understanding why protecting user information matters.</p><p>For my ePortfolio, I decided to use an application that I originally developed during my mobile application development course called Quantum Research Planner. The application was created using Java, XML, and SQLite, and its original purpose was to help users organize research events, meetings, and important deadlines. I decided to expand the application into the Quantum Information Hub because I wanted to develop something that connected more closely with my interest in quantum computing. I also thought it would be a good opportunity to demonstrate different skills I had learned throughout the program without having to create three completely separate projects. Each enhancement focused on a different part of the application, which allowed me to build on my previous work and see how the project changed as I introduced new functionality.</p><p>The first enhancement focused on software design and engineering. I worked on improving the interface, navigation, and overall organization of the application while expanding it beyond its original research scheduling features. For the second enhancement, I focused on algorithms and data structures by implementing a graph-based learning system. The system organizes quantum computing topics based on their prerequisites and generates learning pathways depending on what the user wants to study. This gave me more experience with graph traversal, shortest-path searching, and topological sorting. The third enhancement focused on databases, where I expanded the original SQLite structure using Room and added support for research publications, saved resources, and notes. I also worked with relationships between different tables and database migration to preserve existing information. Although all three enhancements were part of the same application, I think each one demonstrates a different area of computer science and how those areas can work together.</p><p>Looking back at the project, I think one of the biggest challenges was making sure the improvements I made didn&#x27;t interfere with functionality that was already working. I encountered problems involving navigation, database migration, and getting different parts of the application to work together correctly. Some of these issues took more effort to identify than I originally expected, especially when the code would build successfully but something still wasn&#x27;t functioning correctly in the application. I had to spend more time testing, reviewing how different classes interacted, and making changes without creating additional problems. I think that experience was just as valuable as implementing the new features because it helped me become more comfortable dealing with the kinds of issues that can happen during software development.</p><p>Overall, I feel like completing this program has improved both my technical knowledge and my confidence in working with unfamiliar problems. I still have a lot that I want to learn, particularly in cybersecurity, computer architecture, and quantum engineering, but I think I have developed a foundation that will help me continue learning those subjects. My immediate goal is to gain more professional experience in the computer science field, whether that involves software development, information technology, or another technical position that allows me to improve my skills. I also want to continue working on personal projects because I enjoy being able to apply what I learn outside of a classroom environment. I think this ePortfolio does a good job of showing my progress throughout the program, especially how I was able to take the original Quantum Research Planner and expand it into the Quantum Information Hub through software engineering, algorithms, and database development.</p></article></div></section>
-<section class="section wrap" id="enhancements"><div class="section-header"><div><div class="eyebrow">Technical Case Studies</div><h2>The three enhancements</h2></div><p class="section-note">These are separate milestone versions of the same Android project.</p></div><div class="tri-grid"><article class="case-card"><span class="case-index">ENHANCEMENT / 01</span><h3>Software Design & Engineering</h3><span class="tag">The Android interface and structure</span><p>Improved navigation, redesigned layouts, expanded the Knowledge Library, and separated graph logic from UI Activities.</p><a href="enhancement-1.html">View case study →</a><a href="https://github.com/makaveii/CS499-ePortfolio/tree/main/Enhancement%20One">View source ↗</a></article><article class="case-card"><span class="case-index">ENHANCEMENT / 02</span><h3>Algorithms & Data Structures</h3><span class="tag">Learning prerequisites as a graph</span><p>Modeled eight quantum topics with nine directed edges and implemented traversal, pathway generation, and topological sorting.</p><a href="enhancement-2.html">View case study →</a><a href="https://github.com/makaveii/CS499-ePortfolio/tree/main/Enhancement%20Two">View source ↗</a></article><article class="case-card"><span class="case-index">ENHANCEMENT / 03</span><h3>Databases & Room Migration</h3><span class="tag">From basic SQLite to related records</span><p>Expanded the original database with Room, seven entities, publication-topic relationships, saved resources, notes, and a migration.</p><a href="enhancement-3.html">View case study →</a><a href="https://github.com/makaveii/CS499-ePortfolio/tree/main/Enhancement%20Three">View source ↗</a></article></div></section>
-<section class="section wrap" id="code-review"><div class="section-header"><div><div class="eyebrow">Original Source Review</div><h2>Code Review</h2></div></div><div class="two-grid"><div class="panel"><h3>What the review covers</h3><p>A comparison of the original Quantum Research Planner with changes made during the capstone. The focus is on the original interface, graph-related opportunities, SQLite implementation, and security considerations.</p><p>Key observations include limited event editing, basic SQLite schema design, and the absence of prerequisite-based learning pathways in the original project.</p><a class="btn" href="https://github.com/makaveii/CS499-ePortfolio/tree/main/Original%20App">Open original source ↗</a></div><div class="panel"><span class="tag">RECORDING / PRESENTATION</span><h3>Code review materials</h3><p>The code review presentation or video has not been provided for this website package yet. The final submission instructions require a recording.</p><div class="note">Add your actual presentation and video URL here after completing them. Do not present a sample link as a finished recording.</div></div></div></section>
-<section class="section wrap" id="project-files"><div class="section-header"><div><div class="eyebrow">Source and Documents</div><h2>Project Files & Artifacts</h2></div><p class="section-note">GitHub repository links to the original code, milestone versions, and Word documents.</p></div><div class="file-list"><div class="file-row"><div><strong>Original application</strong><small>Quantum Research Planner Android source</small></div><a href="https://github.com/makaveii/CS499-ePortfolio/tree/main/Original%20App">Open ↗</a></div><div class="file-row"><div><strong>Enhancement One</strong><small>Software Design and Engineering source</small></div><a href="https://github.com/makaveii/CS499-ePortfolio/tree/main/Enhancement%20One">Open ↗</a></div><div class="file-row"><div><strong>Enhancement Two</strong><small>Algorithms and Data Structures source</small></div><a href="https://github.com/makaveii/CS499-ePortfolio/tree/main/Enhancement%20Two">Open ↗</a></div><div class="file-row"><div><strong>Enhancement Three</strong><small>Databases source</small></div><a href="https://github.com/makaveii/CS499-ePortfolio/tree/main/Enhancement%20Three">Open ↗</a></div><div class="file-row"><div><strong>Milestone Two narrative</strong><small>Word document for Enhancement One</small></div><a href="https://github.com/makaveii/CS499-ePortfolio/blob/main/narratives/Milestone%20Two_Narrative.docx">Open ↗</a></div><div class="file-row"><div><strong>Milestone Three narrative</strong><small>Word document for Enhancement Two</small></div><a href="https://github.com/makaveii/CS499-ePortfolio/blob/main/narratives/Milestone%20Three_Narrative.docx">Open ↗</a></div><div class="file-row"><div><strong>Milestone Four narrative</strong><small>Word document for Enhancement Three</small></div><a href="https://github.com/makaveii/CS499-ePortfolio/blob/main/narratives/Milestone%20Four.docx">Open ↗</a></div><div class="file-row"><div><strong>Professional Self-Assessment</strong><small>Word version of the portfolio introduction</small></div><a href="https://github.com/makaveii/CS499-ePortfolio/blob/main/Professional_Self_Assessment.docx">Open ↗</a></div></div><p class="section-tiny">These repository links become available after their corresponding source folders and Word documents are uploaded.</p></section></main><footer class="foot"><div class="wrap footgrid"><p><strong>QUANTUM INFORMATION HUB</strong><br>CS-499 Computer Science Capstone ePortfolio<br>Original: Quantum Research Planner</p><p>Android · Java · Algorithms · SQLite / Room<br><a href="https://github.com/makaveii/CS499-ePortfolio">View repository</a></p></div></footer></body></html>
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1" name="viewport"/>
+  <meta content="CS-499 ePortfolio: Quantum Research Planner enhanced into Quantum Information Hub through software design, graph algorithms, and Room databases." name="description"/>
+  <meta content="#0b101b" name="theme-color"/>
+  <title>
+   CS-499 Computer Science ePortfolio | Quantum Information Hub
+  </title>
+  <link href="site.css" rel="stylesheet"/>
+ </head>
+ <body>
+  <a class="skip" href="#main">
+   Skip to content
+  </a>
+  <div class="topbar">
+   <div class="wrap nav">
+    <a class="brand" href="index.html">
+     <span class="mark">
+      Q
+     </span>
+     <span>
+      QUANTUM INFORMATION HUB
+      <br/>
+      <span style="color:#b1bdcf;font:11px 'PT Mono'">
+       CS-499 PORTFOLIO
+      </span>
+     </span>
+    </a>
+    <nav aria-label="Primary navigation" class="navlinks">
+     <a class="active" href="index.html">
+      Overview
+     </a>
+     <a class="" href="enhancement-1.html">
+      Enhancement I
+     </a>
+     <a class="" href="enhancement-2.html">
+      Enhancement II
+     </a>
+     <a class="" href="enhancement-3.html">
+      Enhancement III
+     </a>
+     <a class="" href="index.html#code-review">
+      Code Review
+     </a>
+     <a class="" href="index.html#project-files">
+      Project Files
+     </a>
+     <a class="last" href="https://github.com/makaveii/CS499-ePortfolio">
+      GitHub &nearrow;
+     </a>
+    </nav>
+   </div>
+  </div>
+  <main id="main">
+   <header class="hero">
+    <div class="wrap hero-grid">
+     <div>
+      <div class="eyebrow">
+       CS-499 / Computer Science Capstone / 2026
+      </div>
+      <h1>
+       From
+       <em>
+        Quantum Research Planner
+       </em>
+       to Quantum Information Hub.
+      </h1>
+      <p class="intro">
+       I took an Android project from an earlier course and improved it across software engineering, algorithms, and databases. This site shows the original work, what I changed, and what I learned from the process.
+      </p>
+      <div class="chiprow">
+       <span class="chip">
+        JAVA + XML
+       </span>
+       <span class="chip">
+        8 QUANTUM TOPICS
+       </span>
+       <span class="chip">
+        9 PREREQUISITE LINKS
+       </span>
+       <span class="chip">
+        SQLITE &rarr; ROOM
+       </span>
+      </div>
+      <div class="buttons">
+       <a class="btn primary" href="#self-assessment">
+        Read Self-Assessment &rarr;
+       </a>
+       <a class="btn" href="#enhancements">
+        Explore Enhancements
+       </a>
+      </div>
+     </div>
+     <div class="phone-stage">
+      <div class="phone">
+       <img alt="Quantum Information Hub Android dashboard with dark interface and Knowledge Library navigation" src="app-dashboard.png"/>
+      </div>
+     </div>
+    </div>
+   </header>
+   <section class="section wrap" id="overview">
+    <div class="section-header">
+     <div>
+      <div class="eyebrow">
+       Project / Evolution
+      </div>
+      <h2>
+       One app, three areas of improvement
+      </h2>
+     </div>
+     <div class="section-note">
+      Original: Quantum Research Planner. Final: Quantum Information Hub.
+     </div>
+    </div>
+    <div class="overview-grid">
+     <div class="panel">
+      <span class="tag">
+       ORIGINAL APPLICATION
+      </span>
+      <h3>
+       Quantum Research Planner
+      </h3>
+      <p>
+       A Java, XML, and SQLite Android application used to organize research events, meetings, and deadlines.
+      </p>
+     </div>
+     <div class="panel">
+      <span class="tag">
+       FINAL APPLICATION
+      </span>
+      <h3>
+       Quantum Information Hub
+      </h3>
+      <p>
+       An expanded Android application with a Knowledge Library, learning pathways, publications, saved resources, and notes.
+      </p>
+     </div>
+    </div>
+   </section>
+   <section class="section wrap" id="self-assessment">
+    <div class="section-header">
+     <div>
+      <div class="eyebrow">
+       Professional Introduction
+      </div>
+      <h2>
+       Professional Self-Assessment
+      </h2>
+     </div>
+     <p class="section-note">
+      My reflection on the program, technical strengths, challenges, and professional goals.
+     </p>
+    </div>
+    <div class="assessment">
+     <aside>
+      <div class="eyebrow">
+       01 / Reflection
+      </div>
+      <p>
+       The introduction to my portfolio is written in my own style and connects coursework with my interests in computing, hardware, and quantum engineering.
+      </p>
+      <a class="btn" href="https://github.com/makaveii/CS499-ePortfolio/blob/main/Professional_Self_Assessment.docx">
+       Word document &nearrow;
+      </a>
+      <p class="section-tiny">
+       Document link works after the Word file is uploaded to the repository.
+      </p>
+     </aside>
+     <article>
+      <p>
+       Throughout my Computer Science program, I have learned a lot about programming, software development, and how different areas of computer science work together. When I first started, I was mainly focused on understanding programming languages and figuring out how to complete my assignments. As I continued through the program, I started becoming more interested in how applications are designed, how information is managed, and how developers decide which approaches work best for different problems. I have also developed a stronger interest in cybersecurity, computer hardware, and quantum computing. Completing my capstone and putting together this ePortfolio has given me a chance to look back at what I have learned and see how much my approach to programming has changed. I think one of my biggest strengths is being willing to explore things I don't completely understand yet and work through problems until I have a better understanding of them.
+      </p>
+      <p>
+       Outside of my coursework, I have spent time exploring different software projects, including automated trading applications that involve financial market data, APIs, and data processing. Working with these types of systems has helped me understand how important it is for different parts of an application to communicate correctly. Something as simple as incorrect data or a problem with one function can affect the entire system. I have also become interested in learning more about computer architecture and quantum hardware engineering, especially how hardware and software interact. These interests have helped shape my professional goals because I don't necessarily want to limit myself to one area of computer science. I would like to gain more experience in software development and information technology while continuing to explore more specialized fields as my knowledge improves.
+      </p>
+      <p>
+       Another important part of my experience has been learning how to communicate technical information and work with other people. I generally prefer working independently, but I understand that collaboration is an important part of software development. Throughout the program, participating in discussions, reviewing different approaches, and considering feedback helped me see that there can be more than one reasonable solution to a problem. I also learned why code reviews are useful, especially when it comes to identifying mistakes early and improving how code is organized. I think communicating with stakeholders requires a similar approach because not everyone involved in a project will have the same technical knowledge. Being able to explain what an application does, why certain decisions were made, and what problems still need attention is something I have become more comfortable with throughout my coursework.
+      </p>
+      <p>
+       I have also improved my understanding of algorithms, data structures, software engineering, and database development. Earlier in the program, I understood these subjects individually, but I didn't always recognize how closely connected they were when developing larger applications. Working with Java and object-oriented programming helped me become more comfortable organizing code into different classes and separating responsibilities. I also gained more experience with relational databases and how information can be stored, retrieved, and connected through different tables. Algorithms and data structures became more interesting to me once I started understanding how they could be used to solve problems within an actual application rather than just completing smaller programming exercises. One of the more challenging things for me has been troubleshooting problems that aren't immediately obvious. Sometimes an application can compile successfully while still having issues with how different components interact. Working through those situations has helped me understand why testing and reviewing code are important parts of development.
+      </p>
+      <p>
+       Security is an area where I have developed a better understanding, although I still have more that I want to learn. Before studying computer science, I mainly associated cybersecurity with protecting systems from hackers and other outside threats. I now understand that security also involves how software is designed and how information is handled. Things like input validation, authentication, database permissions, and preventing unauthorized access can make a difference in how secure an application is. I have also learned that developers need to consider potential problems before they happen instead of waiting until something goes wrong. While I wouldn't consider security my strongest area yet, I think the program has helped me develop a better mindset when it comes to recognizing vulnerabilities and understanding why protecting user information matters.
+      </p>
+      <p>
+       For my ePortfolio, I decided to use an application that I originally developed during my mobile application development course called Quantum Research Planner. The application was created using Java, XML, and SQLite, and its original purpose was to help users organize research events, meetings, and important deadlines. I decided to expand the application into the Quantum Information Hub because I wanted to develop something that connected more closely with my interest in quantum computing. I also thought it would be a good opportunity to demonstrate different skills I had learned throughout the program without having to create three completely separate projects. Each enhancement focused on a different part of the application, which allowed me to build on my previous work and see how the project changed as I introduced new functionality.
+      </p>
+      <p>
+       The first enhancement focused on software design and engineering. I worked on improving the interface, navigation, and overall organization of the application while expanding it beyond its original research scheduling features. For the second enhancement, I focused on algorithms and data structures by implementing a graph-based learning system. The system organizes quantum computing topics based on their prerequisites and generates learning pathways depending on what the user wants to study. This gave me more experience with graph traversal, shortest-path searching, and topological sorting. The third enhancement focused on databases, where I expanded the original SQLite structure using Room and added support for research publications, saved resources, and notes. I also worked with relationships between different tables and database migration to preserve existing information. Although all three enhancements were part of the same application, I think each one demonstrates a different area of computer science and how those areas can work together.
+      </p>
+      <p>
+       Looking back at the project, I think one of the biggest challenges was making sure the improvements I made didn't interfere with functionality that was already working. I encountered problems involving navigation, database migration, and getting different parts of the application to work together correctly. Some of these issues took more effort to identify than I originally expected, especially when the code would build successfully but something still wasn't functioning correctly in the application. I had to spend more time testing, reviewing how different classes interacted, and making changes without creating additional problems. I think that experience was just as valuable as implementing the new features because it helped me become more comfortable dealing with the kinds of issues that can happen during software development.
+      </p>
+      <p>
+       Overall, I feel like completing this program has improved both my technical knowledge and my confidence in working with unfamiliar problems. I still have a lot that I want to learn, particularly in cybersecurity, computer architecture, and quantum engineering, but I think I have developed a foundation that will help me continue learning those subjects. My immediate goal is to gain more professional experience in the computer science field, whether that involves software development, information technology, or another technical position that allows me to improve my skills. I also want to continue working on personal projects because I enjoy being able to apply what I learn outside of a classroom environment. I think this ePortfolio does a good job of showing my progress throughout the program, especially how I was able to take the original Quantum Research Planner and expand it into the Quantum Information Hub through software engineering, algorithms, and database development.
+      </p>
+     </article>
+    </div>
+   </section>
+   <section class="section wrap" id="enhancements">
+    <div class="section-header">
+     <div>
+      <div class="eyebrow">
+       Technical Case Studies
+      </div>
+      <h2>
+       The three enhancements
+      </h2>
+     </div>
+     <p class="section-note">
+      These are separate milestone versions of the same Android project.
+     </p>
+    </div>
+    <div class="tri-grid">
+     <article class="case-card">
+      <span class="case-index">
+       ENHANCEMENT / 01
+      </span>
+      <h3>
+       Software Design &amp; Engineering
+      </h3>
+      <span class="tag">
+       The Android interface and structure
+      </span>
+      <p>
+       Improved navigation, redesigned layouts, expanded the Knowledge Library, and separated graph logic from UI Activities.
+      </p>
+      <a href="enhancement-1.html">
+       View case study &rarr;
+      </a>
+      <a href="https://github.com/makaveii/CS499-ePortfolio/tree/main/Enhancement%20One">
+       View source &nearrow;
+      </a>
+     </article>
+     <article class="case-card">
+      <span class="case-index">
+       ENHANCEMENT / 02
+      </span>
+      <h3>
+       Algorithms &amp; Data Structures
+      </h3>
+      <span class="tag">
+       Learning prerequisites as a graph
+      </span>
+      <p>
+       Modeled eight quantum topics with nine directed edges and implemented traversal, pathway generation, and topological sorting.
+      </p>
+      <a href="enhancement-2.html">
+       View case study &rarr;
+      </a>
+      <a href="https://github.com/makaveii/CS499-ePortfolio/tree/main/Enhancement%20Two">
+       View source &nearrow;
+      </a>
+     </article>
+     <article class="case-card">
+      <span class="case-index">
+       ENHANCEMENT / 03
+      </span>
+      <h3>
+       Databases &amp; Room Migration
+      </h3>
+      <span class="tag">
+       From basic SQLite to related records
+      </span>
+      <p>
+       Expanded the original database with Room, seven entities, publication-topic relationships, saved resources, notes, and a migration.
+      </p>
+      <a href="enhancement-3.html">
+       View case study &rarr;
+      </a>
+      <a href="https://github.com/makaveii/CS499-ePortfolio/tree/main/Enhancement%20Three">
+       View source &nearrow;
+      </a>
+     </article>
+    </div>
+   </section>
+   <section class="section wrap" id="code-review">
+    <div class="section-header">
+     <div>
+      <div class="eyebrow">
+       Original Source Review
+      </div>
+      <h2>
+       Code Review
+      </h2>
+     </div>
+    </div>
+    <div class="two-grid">
+     <div class="panel">
+      <h3>
+       What the review covers
+      </h3>
+      <p>
+       A comparison of the original Quantum Research Planner with changes made during the capstone. The focus is on the original interface, graph-related opportunities, SQLite implementation, and security considerations.
+      </p>
+      <p>
+       Key observations include limited event editing, basic SQLite schema design, and the absence of prerequisite-based learning pathways in the original project.
+      </p>
+      <a class="btn" href="https://github.com/makaveii/CS499-ePortfolio/tree/main/Original%20App">
+       Open original source &nearrow;
+      </a>
+     </div>
+     <div class="panel">
+      <span class="tag">
+       RECORDING / PRESENTATION
+      </span>
+      <h3>
+       Code review materials
+      </h3>
+      <p>
+       The code review presentation or video has not been provided for this website package yet. The final submission instructions require a recording.
+      </p>
+      <div class="note">
+       Add your actual presentation and video URL here after completing them. Do not present a sample link as a finished recording.
+      </div>
+     </div>
+    </div>
+   </section>
+   <section class="section wrap" id="project-files">
+    <div class="section-header">
+     <div>
+      <div class="eyebrow">
+       Source and Documents
+      </div>
+      <h2>
+       Project Files &amp; Artifacts
+      </h2>
+     </div>
+     <p class="section-note">
+      GitHub repository links to the original code, milestone versions, and Word documents.
+     </p>
+    </div>
+    <div class="file-list">
+     <div class="file-row">
+      <div>
+       <strong>
+        Original application
+       </strong>
+       <small>
+        Quantum Research Planner Android source
+       </small>
+      </div>
+      <a href="https://github.com/makaveii/CS499-ePortfolio/tree/main/Original%20App">
+       Open &nearrow;
+      </a>
+     </div>
+     <div class="file-row">
+      <div>
+       <strong>
+        Enhancement One
+       </strong>
+       <small>
+        Software Design and Engineering source
+       </small>
+      </div>
+      <a href="https://github.com/makaveii/CS499-ePortfolio/tree/main/Enhancement%20One">
+       Open &nearrow;
+      </a>
+     </div>
+     <div class="file-row">
+      <div>
+       <strong>
+        Enhancement Two
+       </strong>
+       <small>
+        Algorithms and Data Structures source
+       </small>
+      </div>
+      <a href="https://github.com/makaveii/CS499-ePortfolio/tree/main/Enhancement%20Two">
+       Open &nearrow;
+      </a>
+     </div>
+     <div class="file-row">
+      <div>
+       <strong>
+        Enhancement Three
+       </strong>
+       <small>
+        Databases source
+       </small>
+      </div>
+      <a href="https://github.com/makaveii/CS499-ePortfolio/tree/main/Enhancement%20Three">
+       Open &nearrow;
+      </a>
+     </div>
+     <div class="file-row">
+      <div>
+       <strong>
+        Milestone Two narrative
+       </strong>
+       <small>
+        Word document for Enhancement One
+       </small>
+      </div>
+      <a href="https://github.com/makaveii/CS499-ePortfolio/blob/main/narratives/Milestone%20Two_Narrative.docx">
+       Open &nearrow;
+      </a>
+     </div>
+     <div class="file-row">
+      <div>
+       <strong>
+        Milestone Three narrative
+       </strong>
+       <small>
+        Word document for Enhancement Two
+       </small>
+      </div>
+      <a href="https://github.com/makaveii/CS499-ePortfolio/blob/main/narratives/Milestone%20Three_Narrative.docx">
+       Open &nearrow;
+      </a>
+     </div>
+     <div class="file-row">
+      <div>
+       <strong>
+        Milestone Four narrative
+       </strong>
+       <small>
+        Word document for Enhancement Three
+       </small>
+      </div>
+      <a href="https://github.com/makaveii/CS499-ePortfolio/blob/main/narratives/Milestone%20Four.docx">
+       Open &nearrow;
+      </a>
+     </div>
+     <div class="file-row">
+      <div>
+       <strong>
+        Professional Self-Assessment
+       </strong>
+       <small>
+        Word version of the portfolio introduction
+       </small>
+      </div>
+      <a href="https://github.com/makaveii/CS499-ePortfolio/blob/main/Professional_Self_Assessment.docx">
+       Open &nearrow;
+      </a>
+     </div>
+    </div>
+    <p class="section-tiny">
+     These repository links become available after their corresponding source folders and Word documents are uploaded.
+    </p>
+   </section>
+  </main>
+  <footer class="foot">
+   <div class="wrap footgrid">
+    <p>
+     <strong>
+      QUANTUM INFORMATION HUB
+     </strong>
+     <br/>
+     CS-499 Computer Science Capstone ePortfolio
+     <br/>
+     Original: Quantum Research Planner
+    </p>
+    <p>
+     Android &middot; Java &middot; Algorithms &middot; SQLite / Room
+     <br/>
+     <a href="https://github.com/makaveii/CS499-ePortfolio">
+      View repository
+     </a>
+    </p>
+   </div>
+  </footer>
+ </body>
+</html>
+

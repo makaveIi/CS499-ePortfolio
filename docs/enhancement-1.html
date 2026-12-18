@@ -1,4 +1,241 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="CS-499 ePortfolio: Quantum Research Planner enhanced into Quantum Information Hub through software design, graph algorithms, and Room databases."><meta name="theme-color" content="#0b101b"><title>Enhancement One — Software Engineering | Quantum Information Hub</title><link rel="stylesheet" href="assets/site.css"></head><body><a class="skip" href="#main">Skip to content</a><div class="topbar"><div class="wrap nav"><a class="brand" href="index.html"><span class="mark">Q</span><span>QUANTUM INFORMATION HUB<br><span style="color:#b1bdcf;font:11px 'PT Mono'">CS-499 PORTFOLIO</span></span></a><nav class="navlinks" aria-label="Primary navigation"><a class="" href="index.html">Overview</a><a class="active" href="enhancement-1.html">Enhancement I</a><a class="" href="enhancement-2.html">Enhancement II</a><a class="" href="enhancement-3.html">Enhancement III</a><a class="" href="index.html#code-review">Code Review</a><a class="" href="index.html#project-files">Project Files</a><a class="last" href="https://github.com/makaveii/CS499-ePortfolio">GitHub ↗</a></nav></div></div><main id="main"><header class="subhero"><div class="wrap"><div class="breadcrumbs"><a href="index.html">Overview</a><span> / </span> Enhancement One</div><div class="eyebrow">01 / Software Design and Engineering</div><h1>Improving the Android application</h1><p>I expanded the original Quantum Research Planner into Quantum Information Hub by redesigning screens, improving navigation, and organizing application responsibilities.</p><div class="buttons prelude"><a href="https://github.com/makaveii/CS499-ePortfolio/tree/main/Enhancement%20One" class="btn primary">View source code ↗</a><a href="https://github.com/makaveii/CS499-ePortfolio/blob/main/narratives/Milestone%20Two_Narrative.docx" class="btn">Word narrative ↗</a></div></div></header>
-<section class="section wrap"><div class="section-header"><div><div class="eyebrow">Before and After</div><h2>From planner to information hub</h2></div></div><div class="media-compare"><div class="panel"><span class="tag">ORIGINAL / QUANTUM RESEARCH PLANNER</span><h3>Research scheduling</h3><p>The original Java and XML application supported accounts and basic research event management using SQLite. The interface was designed around scheduling rather than quantum learning content.</p><p class="muted">A screenshot of the original project can be added after reviewing the original code package.</p></div><div class="panel"><span class="tag">ENHANCED / QUANTUM INFORMATION HUB</span><h3>Knowledge Library</h3><p>The new interface introduces an organized learning library, topic details, navigation, and access to learning pathways and publications.</p><div class="mockapp"><img src="assets/app-library.png" alt="Quantum Information Hub Knowledge Library showing topic cards for Qubits, Superposition, Measurement, and Entanglement"></div></div></div></section>
-<section class="section wrap"><div class="section-header"><div><div class="eyebrow">What Changed</div><h2>Software engineering decisions</h2></div></div><div class="tri-grid"><article class="panel"><span class="case-index">01 / Interface</span><h3>Consistent visual system</h3><p>Updated XML layouts, components, and screen styling to give the expanded application a more consistent interface.</p></article><article class="panel"><span class="case-index">02 / Navigation</span><h3>Better screen flow</h3><p>Connected the dashboard, Knowledge Library, learning screens, and other activities with more predictable navigation.</p></article><article class="panel"><span class="case-index">03 / Structure</span><h3>Separated responsibilities</h3><p>Kept graph computations in Java classes and repository logic instead of placing all calculations inside Android Activities.</p></article></div><div class="callout" style="margin-top:20px"><strong>Design trade-off:</strong> The goal was to improve an existing Android application without rewriting the entire project or removing its event-planning functions.</div></section>
-<section class="section wrap"><div class="section-header"><div><div class="eyebrow">Evidence</div><h2>Source and narrative</h2></div></div><div class="two-grid"><div class="panel"><h3>Enhancement One source</h3><p>Java Activities, XML layouts, navigation, reusable resources, and project configuration.</p><a href="https://github.com/makaveii/CS499-ePortfolio/tree/main/Enhancement%20One" class="btn">Open code folder ↗</a></div><div class="panel"><h3>Enhancement One narrative</h3><p>The written reflection explains the design decisions and challenges involved in expanding the project.</p><a href="https://github.com/makaveii/CS499-ePortfolio/blob/main/narratives/Milestone%20Two_Narrative.docx" class="btn">Open Word document ↗</a></div></div></section></main><footer class="foot"><div class="wrap footgrid"><p><strong>QUANTUM INFORMATION HUB</strong><br>CS-499 Computer Science Capstone ePortfolio<br>Original: Quantum Research Planner</p><p>Android · Java · Algorithms · SQLite / Room<br><a href="https://github.com/makaveii/CS499-ePortfolio">View repository</a></p></div></footer></body></html>
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1" name="viewport"/>
+  <meta content="CS-499 ePortfolio: Quantum Research Planner enhanced into Quantum Information Hub through software design, graph algorithms, and Room databases." name="description"/>
+  <meta content="#0b101b" name="theme-color"/>
+  <title>
+   Enhancement One &mdash; Software Engineering | Quantum Information Hub
+  </title>
+  <link href="site.css" rel="stylesheet"/>
+ </head>
+ <body>
+  <a class="skip" href="#main">
+   Skip to content
+  </a>
+  <div class="topbar">
+   <div class="wrap nav">
+    <a class="brand" href="index.html">
+     <span class="mark">
+      Q
+     </span>
+     <span>
+      QUANTUM INFORMATION HUB
+      <br/>
+      <span style="color:#b1bdcf;font:11px 'PT Mono'">
+       CS-499 PORTFOLIO
+      </span>
+     </span>
+    </a>
+    <nav aria-label="Primary navigation" class="navlinks">
+     <a class="" href="index.html">
+      Overview
+     </a>
+     <a class="active" href="enhancement-1.html">
+      Enhancement I
+     </a>
+     <a class="" href="enhancement-2.html">
+      Enhancement II
+     </a>
+     <a class="" href="enhancement-3.html">
+      Enhancement III
+     </a>
+     <a class="" href="index.html#code-review">
+      Code Review
+     </a>
+     <a class="" href="index.html#project-files">
+      Project Files
+     </a>
+     <a class="last" href="https://github.com/makaveii/CS499-ePortfolio">
+      GitHub &nearrow;
+     </a>
+    </nav>
+   </div>
+  </div>
+  <main id="main">
+   <header class="subhero">
+    <div class="wrap">
+     <div class="breadcrumbs">
+      <a href="index.html">
+       Overview
+      </a>
+      <span>
+       /
+      </span>
+      Enhancement One
+     </div>
+     <div class="eyebrow">
+      01 / Software Design and Engineering
+     </div>
+     <h1>
+      Improving the Android application
+     </h1>
+     <p>
+      I expanded the original Quantum Research Planner into Quantum Information Hub by redesigning screens, improving navigation, and organizing application responsibilities.
+     </p>
+     <div class="buttons prelude">
+      <a class="btn primary" href="https://github.com/makaveii/CS499-ePortfolio/tree/main/Enhancement%20One">
+       View source code &nearrow;
+      </a>
+      <a class="btn" href="https://github.com/makaveii/CS499-ePortfolio/blob/main/narratives/Milestone%20Two_Narrative.docx">
+       Word narrative &nearrow;
+      </a>
+     </div>
+    </div>
+   </header>
+   <section class="section wrap">
+    <div class="section-header">
+     <div>
+      <div class="eyebrow">
+       Before and After
+      </div>
+      <h2>
+       From planner to information hub
+      </h2>
+     </div>
+    </div>
+    <div class="media-compare">
+     <div class="panel">
+      <span class="tag">
+       ORIGINAL / QUANTUM RESEARCH PLANNER
+      </span>
+      <h3>
+       Research scheduling
+      </h3>
+      <p>
+       The original Java and XML application supported accounts and basic research event management using SQLite. The interface was designed around scheduling rather than quantum learning content.
+      </p>
+      <p class="muted">
+       A screenshot of the original project can be added after reviewing the original code package.
+      </p>
+     </div>
+     <div class="panel">
+      <span class="tag">
+       ENHANCED / QUANTUM INFORMATION HUB
+      </span>
+      <h3>
+       Knowledge Library
+      </h3>
+      <p>
+       The new interface introduces an organized learning library, topic details, navigation, and access to learning pathways and publications.
+      </p>
+      <div class="mockapp">
+       <img alt="Quantum Information Hub Knowledge Library showing topic cards for Qubits, Superposition, Measurement, and Entanglement" src="app-library.png"/>
+      </div>
+     </div>
+    </div>
+   </section>
+   <section class="section wrap">
+    <div class="section-header">
+     <div>
+      <div class="eyebrow">
+       What Changed
+      </div>
+      <h2>
+       Software engineering decisions
+      </h2>
+     </div>
+    </div>
+    <div class="tri-grid">
+     <article class="panel">
+      <span class="case-index">
+       01 / Interface
+      </span>
+      <h3>
+       Consistent visual system
+      </h3>
+      <p>
+       Updated XML layouts, components, and screen styling to give the expanded application a more consistent interface.
+      </p>
+     </article>
+     <article class="panel">
+      <span class="case-index">
+       02 / Navigation
+      </span>
+      <h3>
+       Better screen flow
+      </h3>
+      <p>
+       Connected the dashboard, Knowledge Library, learning screens, and other activities with more predictable navigation.
+      </p>
+     </article>
+     <article class="panel">
+      <span class="case-index">
+       03 / Structure
+      </span>
+      <h3>
+       Separated responsibilities
+      </h3>
+      <p>
+       Kept graph computations in Java classes and repository logic instead of placing all calculations inside Android Activities.
+      </p>
+     </article>
+    </div>
+    <div class="callout" style="margin-top:20px">
+     <strong>
+      Design trade-off:
+     </strong>
+     The goal was to improve an existing Android application without rewriting the entire project or removing its event-planning functions.
+    </div>
+   </section>
+   <section class="section wrap">
+    <div class="section-header">
+     <div>
+      <div class="eyebrow">
+       Evidence
+      </div>
+      <h2>
+       Source and narrative
+      </h2>
+     </div>
+    </div>
+    <div class="two-grid">
+     <div class="panel">
+      <h3>
+       Enhancement One source
+      </h3>
+      <p>
+       Java Activities, XML layouts, navigation, reusable resources, and project configuration.
+      </p>
+      <a class="btn" href="https://github.com/makaveii/CS499-ePortfolio/tree/main/Enhancement%20One">
+       Open code folder &nearrow;
+      </a>
+     </div>
+     <div class="panel">
+      <h3>
+       Enhancement One narrative
+      </h3>
+      <p>
+       The written reflection explains the design decisions and challenges involved in expanding the project.
+      </p>
+      <a class="btn" href="https://github.com/makaveii/CS499-ePortfolio/blob/main/narratives/Milestone%20Two_Narrative.docx">
+       Open Word document &nearrow;
+      </a>
+     </div>
+    </div>
+   </section>
+  </main>
+  <footer class="foot">
+   <div class="wrap footgrid">
+    <p>
+     <strong>
+      QUANTUM INFORMATION HUB
+     </strong>
+     <br/>
+     CS-499 Computer Science Capstone ePortfolio
+     <br/>
+     Original: Quantum Research Planner
+    </p>
+    <p>
+     Android &middot; Java &middot; Algorithms &middot; SQLite / Room
+     <br/>
+     <a href="https://github.com/makaveii/CS499-ePortfolio">
+      View repository
+     </a>
+    </p>
+   </div>
+  </footer>
+ </body>
+</html>
+
